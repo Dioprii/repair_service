@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Редактирование профиля клиента{% endblock %}
+
+{% block page_title %}
+    <i class="bi bi-person-gear me-2"></i>
+    Редактирование профиля
+{% endblock %}
+
+{% block page_actions %}
+    <a href="{{ url_for('client_dashboard') }}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Назад
+    </a>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-person-badge"></i> Мои данные</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('client_profile') }}">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="last_name" class="form-label">Фамилия *</label>
+                            <input type="text" class="form-control" id="last_name" name="last_name" 
+                                   value="{{ client[1] if client else '' }}" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="first_name" class="form-label">Имя *</label>
+                            <input type="text" class="form-control" id="first_name" name="first_name" 
+                                   value="{{ client[2] if client else '' }}" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="middle_name" class="form-label">Отчество</label>
+                            <input type="text" class="form-control" id="middle_name" name="middle_name" 
+                                   value="{{ client[3] if client and client[3] else '' }}">
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="passport_series" class="form-label">Серия паспорта</label>
+                            <input type="text" class="form-control" id="passport_series" name="passport_series" 
+                                   value="{{ client[4] if client else '' }}" 
+                                   pattern="[0-9]{4}" maxlength="4">
+                            <div class="form-text">4 цифры</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="passport_number" class="form-label">Номер паспорта</label>
+                            <input type="text" class="form-control" id="passport_number" name="passport_number" 
+                                   value="{{ client[5] if client else '' }}" 
+                                   pattern="[0-9]{6}" maxlength="6">
+                            <div class="form-text">6 цифр</div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="phone" class="form-label">Телефон *</label>
+                            <input type="tel" class="form-control" id="phone" name="phone" 
+                                   value="{{ client[6] if client else session.phone }}" 
+                                   pattern="\+7[0-9]{10}" required>
+                            <div class="form-text">Формат: +7XXXXXXXXXX</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="budget" class="form-label">Бюджет (руб.)</label>
+                            <input type="number" class="form-control" id="budget" name="budget" 
+                                   value="{{ client[7] if client else 0 }}" 
+                                   min="0" step="1">
+                            <div class="form-text">Например: 123980</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" 
+                               value="{{ email if email else '' }}">
+                        <div class="form-text">Необязательно</div>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i>
+                        Поля, отмеченные *, обязательны для заполнения
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save"></i> Сохранить изменения
+                        </button>
+                        <a href="{{ url_for('client_dashboard') }}" class="btn btn-secondary">
+                            Отмена
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

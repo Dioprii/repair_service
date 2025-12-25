@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white text-center">
+                <h4 class="mb-0"><i class="bi bi-person-plus"></i> Регистрация</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('register') }}">
+                    <!-- Общие данные -->
+                    <h6 class="border-bottom pb-2 mb-3">Общие данные</h6>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="phone" class="form-label">Номер телефона *</label>
+                            <input type="tel" class="form-control" id="phone" name="phone" 
+                                   pattern="\+7[0-9]{10}" placeholder="+7XXXXXXXXXX"
+                                   required>
+                            <div class="form-text">Формат: +7XXXXXXXXXX</div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" name="email">
+                            <div class="form-text">Необязательно</div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="password" class="form-label">Пароль *</label>
+                            <input type="password" class="form-control" id="password" name="password" 
+                                   required minlength="6">
+                            <div class="form-text">Минимум 6 символов</div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="confirm_password" class="form-label">Повторите пароль *</label>
+                            <input type="password" class="form-control" id="confirm_password" 
+                                   name="confirm_password" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="role" class="form-label">Выберите роль *</label>
+                        <select class="form-select" id="role" name="role" required onchange="toggleRoleFields()">
+                            <option value="">Выберите роль...</option>
+                            <option value="клиент">Клиент</option>
+                            <option value="подрядчик">Подрядчик</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Поля для клиента -->
+                    <div id="client-fields" style="display: none;">
+                        <h6 class="border-bottom pb-2 mb-3">Данные клиента</h6>
+                        
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="last_name" class="form-label">Фамилия *</label>
+                                <input type="text" class="form-control" id="last_name" name="last_name">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="first_name" class="form-label">Имя *</label>
+                                <input type="text" class="form-control" id="first_name" name="first_name">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="middle_name" class="form-label">Отчество</label>
+                                <input type="text" class="form-control" id="middle_name" name="middle_name">
+                                <div class="form-text">Необязательно</div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="passport_series" class="form-label">Серия паспорта</label>
+                                <input type="text" class="form-control" id="passport_series" name="passport_series" 
+                                       pattern="[0-9]{4}" maxlength="4" placeholder="1234">
+                                <div class="form-text">4 цифры</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="passport_number" class="form-label">Номер паспорта</label>
+                                <input type="text" class="form-control" id="passport_number" name="passport_number" 
+                                       pattern="[0-9]{6}" maxlength="6" placeholder="567890">
+                                <div class="form-text">6 цифр</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="budget" class="form-label">Бюджет (руб.)</label>
+                            <input type="number" class="form-control" id="budget" name="budget" 
+                                   min="0" step="1" value="100000">
+                            <div class="form-text">Например: 123980</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Поля для подрядчика -->
+                    <div id="contractor-fields" style="display: none;">
+                        <h6 class="border-bottom pb-2 mb-3">Данные подрядчика</h6>
+                        
+                        <div class="mb-3">
+                            <label for="company_name" class="form-label">Название организации *</label>
+                            <input type="text" class="form-control" id="company_name" name="company_name">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="specialization" class="form-label">Специализация</label>
+                            <input type="text" class="form-control" id="specialization" name="specialization"
+                                   placeholder="Например: Отделочные работы">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="price" class="form-label">Стоимость услуг (руб./м²) *</label>
+                            <input type="number" class="form-control" id="price" name="price" 
+                                   min="0" step="0.01" value="1000">
+                            <div class="form-text">Например: 1250.50</div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-check-circle"></i> Зарегистрироваться
+                        </button>
+                        <a href="{{ url_for('login') }}" class="btn btn-outline-primary">
+                            <i class="bi bi-box-arrow-in-right"></i> Уже есть аккаунт? Войти
+                        </a>
+                        <a href="{{ url_for('index') }}" class="btn btn-link">
+                            <i class="bi bi-arrow-left"></i> На главную
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleRoleFields() {
+        const role = document.getElementById('role').value;
+        
+        // Скрываем все поля
+        document.getElementById('client-fields').style.display = 'none';
+        document.getElementById('contractor-fields').style.display = 'none';
+        
+        // Показываем нужные поля
+        if (role === 'клиент') {
+            document.getElementById('client-fields').style.display = 'block';
+            // Делаем обязательные поля
+            document.getElementById('last_name').required = true;
+            document.getElementById('first_name').required = true;
+            document.getElementById('company_name').required = false;
+            document.getElementById('price').required = false;
+        } else if (role === 'подрядчик') {
+            document.getElementById('contractor-fields').style.display = 'block';
+            // Делаем обязательные поля
+            document.getElementById('last_name').required = false;
+            document.getElementById('first_name').required = false;
+            document.getElementById('company_name').required = true;
+            document.getElementById('price').required = true;
+        } else {
+            // Скрываем все
+            document.getElementById('last_name').required = false;
+            document.getElementById('first_name').required = false;
+            document.getElementById('company_name').required = false;
+            document.getElementById('price').required = false;
+        }
+    }
+</script>
+{% endblock %}

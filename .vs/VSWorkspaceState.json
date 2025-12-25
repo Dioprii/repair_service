@@ -1,0 +1,13 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\database",
+    "\\static",
+    "\\templates",
+    "\\templates\\admin",
+    "\\templates\\auth",
+    "\\templates\\client",
+    "\\templates\\contractor"
+  ],
+  "PreviewInSolutionExplorer": false
+}

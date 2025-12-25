@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+
+{% block title %}Главная страница{% endblock %}
+
+{% block content %}
+<div class="row align-items-center mb-5">
+    <div class="col-md-6">
+        <p class="lead mb-4">
+            Удобная платформа для поиска подрядчиков и оформления ремонтных работ. 
+            Заказывайте ремонт быстро и безопасно!
+        </p>
+        
+        {% if not session.get('user_id') %}
+            <div class="d-grid gap-2 d-md-flex">
+                <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-person-plus"></i> Зарегистрироваться
+                </a>
+                <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg">
+                    <i class="bi bi-box-arrow-in-right"></i> Войти в систему
+                </a>
+            </div>
+        {% else %}
+            <div class="alert alert-success">
+                <h5><i class="bi bi-check-circle"></i> Вы авторизованы</h5>
+                <p class="mb-0">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-success btn-sm mt-2">
+                        Перейти в личный кабинет
+                    </a>
+                </p>
+            </div>
+        {% endif %}
+    </div>
+    
+    <div class="col-md-6 text-center">
+        <img src="https://via.placeholder.com/500x300/007bff/ffffff?text=Ремонт+и+Отделка" 
+             class="img-fluid rounded shadow" 
+             alt="Ремонтные услуги">
+    </div>
+</div>
+
+<!-- Статистика -->
+<div class="row mb-5">
+    <div class="col-12">
+        <h2 class="mb-4 text-center">Статистика сервиса</h2>
+        <div class="row">
+            <div class="col-md-3 col-6 mb-3">
+                <div class="card border-0 bg-primary text-white text-center shadow-sm">
+                    <div class="card-body py-4">
+                        <i class="bi bi-people display-4 mb-3"></i>
+                        <h3>{{ stats.available_contractors or 0 }}</h3>
+                        <p class="mb-0">Доступных подрядчиков</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3 col-6 mb-3">
+                <div class="card border-0 bg-success text-white text-center shadow-sm">
+                    <div class="card-body py-4">
+                        <i class="bi bi-check-circle display-4 mb-3"></i>
+                        <h3>100+</h3>
+                        <p class="mb-0">Выполненных заказов</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3 col-6 mb-3">
+                <div class="card border-0 bg-warning text-white text-center shadow-sm">
+                    <div class="card-body py-4">
+                        <i class="bi bi-star display-4 mb-3"></i>
+                        <h3>4.8</h3>
+                        <p class="mb-0">Средняя оценка</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3 col-6 mb-3">
+                <div class="card border-0 bg-info text-white text-center shadow-sm">
+                    <div class="card-body py-4">
+                        <i class="bi bi-clock-history display-4 mb-3"></i>
+                        <h3>24/7</h3>
+                        <p class="mb-0">Поддержка</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Как это работает -->
+<div class="row mb-5">
+    <div class="col-12">
+        <h2 class="mb-4 text-center">Как это работает</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                             style="width: 80px; height: 80px;">
+                            <i class="bi bi-clipboard-plus display-5"></i>
+                        </div>
+                        <h4>1. Создайте запрос</h4>
+                        <p class="text-muted">
+                            Опишите тип ремонта, площадь помещения и бюджет. 
+                            Это займет всего 2 минуты.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                             style="width: 80px; height: 80px;">
+                            <i class="bi bi-search display-5"></i>
+                        </div>
+                        <h4>2. Найдите подрядчика</h4>
+                        <p class="text-muted">
+                            Система автоматически подберет подходящих подрядчиков 
+                            по специализации и стоимости.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                             style="width: 80px; height: 80px;">
+                            <i class="bi bi-file-earmark-text display-5"></i>
+                        </div>
+                        <h4>3. Заключите договор</h4>
+                        <p class="text-muted">
+                            Оформите договор онлайн с гарантией выполнения работ 
+                            и фиксированной стоимостью.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Типы ремонта -->
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4 text-center">Виды ремонтных работ</h2>
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <div class="card border-primary h-100">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="bi bi-brush"></i> Косметический ремонт</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="mb-0">
+                            <li>Покраска стен и потолков</li>
+                            <li>Замена напольных покрытий</li>
+                            <li>Установка плинтусов</li>
+                            <li>Замена розеток и выключателей</li>
+                            <li>Оклейка обоями</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <div class="card border-warning h-100">
+                    <div class="card-header bg-warning text-white">
+                        <h5 class="mb-0"><i class="bi bi-tools"></i> Капитальный ремонт</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="mb-0">
+                            <li>Перепланировка помещений</li>
+                            <li>Замена электропроводки</li>
+                            <li>Монтаж систем отопления</li>
+                            <li>Выравнивание стен и потолков</li>
+                            <li>Установка сантехники</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <div class="card border-success h-100">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0"><i class="bi bi-palette"></i> Дизайнерский ремонт</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="mb-0">
+                            <li>Авторский дизайн-проект</li>
+                            <li>Эксклюзивные материалы</li>
+                            <li>Сложные декоративные элементы</li>
+                            <li>Умные системы в доме</li>
+                            <li>Авторский надзор</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Призыв к действию -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card bg-light border-0">
+            <div class="card-body text-center py-5">
+                <h2 class="mb-3">Начните ремонт прямо сейчас!</h2>
+                <p class="lead mb-4">
+                    Просто зарегистрируйтесь и создайте свой первый запрос на ремонт.
+                </p>
+                {% if not session.get('user_id') %}
+                    <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-rocket-takeoff"></i> Начать работу
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-success btn-lg">
+                        <i class="bi bi-speedometer2"></i> Перейти в личный кабинет
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

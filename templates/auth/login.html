@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Вход в систему{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white text-center">
+                <h4 class="mb-0"><i class="bi bi-door-open"></i> Вход в систему</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('login') }}">
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">
+                            <i class="bi bi-telephone"></i> Номер телефона
+                        </label>
+                        <input type="tel" class="form-control" id="phone" name="phone" 
+                               pattern="\+7[0-9]{10}" placeholder="+7XXXXXXXXXX"
+                               required autofocus>
+                        <div class="form-text">Формат: +7XXXXXXXXXX</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="password" class="form-label">
+                            <i class="bi bi-key"></i> Пароль
+                        </label>
+                        <input type="password" class="form-control" id="password" name="password" 
+                               required>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-box-arrow-in-right"></i> Войти
+                        </button>
+                        <a href="{{ url_for('register') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-person-plus"></i> Регистрация
+                        </a>
+                        <a href="{{ url_for('index') }}" class="btn btn-link">
+                            <i class="bi bi-arrow-left"></i> На главную
+                        </a>
+                    </div>
+                </form>
+                
+                <hr class="my-4">
+                
+                <div class="alert alert-info">
+                    <h6><i class="bi bi-info-circle"></i> Тестовый администратор:</h6>
+                    <p class="mb-1"><strong>Телефон:</strong> <code>+79999999999</code></p>
+                    <p class="mb-0"><strong>Пароль:</strong> <code>123456789</code></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Новый запрос на ремонт{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-clipboard-plus"></i> Новый запрос на ремонт</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('client_new_request') }}">
+                    <div class="mb-3">
+                        <label for="тип_ремонта" class="form-label">Тип ремонта *</label>
+                        <select class="form-select" id="тип_ремонта" name="тип_ремонта" required>
+                            <option value="">Выберите тип ремонта...</option>
+                            <option value="Косметический">Косметический ремонт</option>
+                            <option value="Капитальный">Капитальный ремонт</option>
+                            <option value="Дизайнерский">Дизайнерский ремонт</option>
+                        </select>
+                        <div class="form-text">
+                            <ul class="mb-0 small">
+                                <li><strong>Косметический:</strong> покраска, оклейка обоями, замена напольных покрытий</li>
+                                <li><strong>Капитальный:</strong> перепланировка, замена коммуникаций, выравнивание поверхностей</li>
+                                <li><strong>Дизайнерский:</strong> индивидуальный проект, эксклюзивные материалы, авторский надзор</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="адрес" class="form-label">Адрес объекта *</label>
+                        <input type="text" class="form-control" id="адрес" name="адрес" 
+                               placeholder="г. Томск, ул. Примерная, д. 1, кв. 1" required>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="площадь" class="form-label">Площадь объекта (м²) *</label>
+                            <input type="number" class="form-control" id="площадь" name="площадь" 
+                                   min="1" max="1000" step="0.1" value="50" required>
+                            <div class="form-text">Минимальная площадь: 1 м²</div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Примерная стоимость</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="estimated_cost" 
+                                       value="0.00" readonly>
+                                <span class="input-group-text">₽</span>
+                            </div>
+                            <div class="form-text">
+                                <span id="cost_per_m2">0.00 ₽/м²</span> × 
+                                <span id="area_display">50</span> м² = 
+                                <span id="total_cost_display">0.00 ₽</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Дополнительные пожелания</label>
+                        <textarea class="form-control" rows="3" 
+                                  placeholder="Опишите дополнительные требования или пожелания к ремонту..."></textarea>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <h6><i class="bi bi-info-circle"></i> Что будет дальше?</h6>
+                        <ol class="mb-0">
+                            <li>Вы создаете запрос на ремонт</li>
+                            <li>Подрядчики видят ваш запрос в списке доступных</li>
+                            <li>Подходящий подрядчик принимает ваш запрос</li>
+                            <li>Система автоматически создает договор</li>
+                            <li>Вы получаете уведомление о принятом запросе</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('client_dashboard') }}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Назад
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> Создать запрос
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Расчет стоимости
+    const costPerM2 = {
+        'Косметический': 2000,
+        'Капитальный': 3500,
+        'Дизайнерский': 5000
+    };
+    
+    const areaInput = document.getElementById('площадь');
+    const repairTypeSelect = document.getElementById('тип_ремонта');
+    const estimatedCostInput = document.getElementById('estimated_cost');
+    const costPerM2Span = document.getElementById('cost_per_m2');
+    const areaDisplaySpan = document.getElementById('area_display');
+    const totalCostDisplaySpan = document.getElementById('total_cost_display');
+    
+    function calculateCost() {
+        const area = parseFloat(areaInput.value) || 0;
+        const repairType = repairTypeSelect.value;
+        const cost = costPerM2[repairType] || 0;
+        
+        const totalCost = area * cost;
+        
+        estimatedCostInput.value = totalCost.toFixed(2);
+        costPerM2Span.textContent = cost.toFixed(2) + ' ₽/м²';
+        areaDisplaySpan.textContent = area.toFixed(1);
+        totalCostDisplaySpan.textContent = totalCost.toFixed(2) + ' ₽';
+    }
+    
+    areaInput.addEventListener('input', calculateCost);
+    repairTypeSelect.addEventListener('change', calculateCost);
+    
+    // Инициализация расчета
+    calculateCost();
+</script>
+{% endblock %}

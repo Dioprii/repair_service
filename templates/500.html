@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Ошибка сервера{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 text-center">
+        <div class="card border-0 shadow">
+            <div class="card-body py-5">
+                <i class="bi bi-server display-1 text-danger"></i>
+                <h1 class="display-4 mt-4">500</h1>
+                <h2 class="mb-4">Внутренняя ошибка сервера</h2>
+                <p class="lead mb-4">
+                    Произошла внутренняя ошибка сервера. Пожалуйста, попробуйте позже.
+                </p>
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i>
+                    Если ошибка повторяется, свяжитесь с администратором системы.
+                </div>
+                <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                    <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg px-4">
+                        <i class="bi bi-house-door"></i> На главную
+                    </a>
+                    <button onclick="location.reload()" class="btn btn-outline-warning btn-lg px-4">
+                        <i class="bi bi-arrow-clockwise"></i> Обновить страницу
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
